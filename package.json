@@ -1,0 +1,119 @@
+{
+  "name": "marvis-vscode",
+  "displayName": "Marvis for VS Code",
+  "description": "把 VS Code 接入 Marvis：以本地 MCP 服务暴露编辑器状态、文件读写、诊断与命令执行能力。",
+  "version": "0.1.0",
+  "publisher": "krnus",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "marvis",
+    "mcp",
+    "ai",
+    "agent"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "marvisVscode.startServer",
+        "title": "启动 MCP 服务",
+        "category": "Marvis"
+      },
+      {
+        "command": "marvisVscode.stopServer",
+        "title": "停止 MCP 服务",
+        "category": "Marvis"
+      },
+      {
+        "command": "marvisVscode.restartServer",
+        "title": "重启 MCP 服务",
+        "category": "Marvis"
+      },
+      {
+        "command": "marvisVscode.copyMcpConfig",
+        "title": "复制 Marvis 接入配置",
+        "category": "Marvis"
+      },
+      {
+        "command": "marvisVscode.copySelection",
+        "title": "复制当前选区上下文",
+        "category": "Marvis"
+      },
+      {
+        "command": "marvisVscode.regenerateToken",
+        "title": "重新生成访问令牌",
+        "category": "Marvis"
+      },
+      {
+        "command": "marvisVscode.showStatus",
+        "title": "查看服务状态",
+        "category": "Marvis"
+      }
+    ],
+    "configuration": {
+      "title": "Marvis",
+      "properties": {
+        "marvisVscode.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "VS Code 启动后自动开启本地 MCP 服务。"
+        },
+        "marvisVscode.port": {
+          "type": "number",
+          "default": 39100,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "MCP 服务监听端口（仅绑定 127.0.0.1）。"
+        },
+        "marvisVscode.allowWrite": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否允许 Marvis 通过本插件写入或修改工作区文件。关闭后只读。"
+        },
+        "marvisVscode.allowedCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "workbench.action.files.save",
+            "workbench.action.files.saveAll",
+            "editor.action.formatDocument",
+            "workbench.action.terminal.new",
+            "workbench.action.tasks.build",
+            "workbench.action.problems.focus",
+            "editor.action.organizeImports"
+          ],
+          "description": "允许 Marvis 触发的 VS Code 命令白名单。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./ --noEmit",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --target=node18 --external:vscode --format=cjs --outfile=out/extension.js",
+    "build": "npm run compile && npm run bundle",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
