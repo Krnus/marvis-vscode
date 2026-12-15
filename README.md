@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: d22b4afc3da98387834fe63986158a76_577346e1f88911f181d1525400cd780f
-    ReservedCode1: Y3qJx6imi5sTVhN7mdBAS2opy+YvTdG2bL6MYO8QmW6hF0WfYBjZQ+Fal37xJqeMgGRjkiGhlhSb3e3xBQV4zRPx8TnRDScEfO/R14PmB5K7JMxu8Xb/h54pC2q0tK9HpnBGxxtArKoTpdhkwy6oCe5ZKesrdlo30xZPGnZCWUT6+BKCBOfdX1XzmrA=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: d22b4afc3da98387834fe63986158a76_577346e1f88911f181d1525400cd780f
-    ReservedCode2: Y3qJx6imi5sTVhN7mdBAS2opy+YvTdG2bL6MYO8QmW6hF0WfYBjZQ+Fal37xJqeMgGRjkiGhlhSb3e3xBQV4zRPx8TnRDScEfO/R14PmB5K7JMxu8Xb/h54pC2q0tK9HpnBGxxtArKoTpdhkwy6oCe5ZKesrdlo30xZPGnZCWUT6+BKCBOfdX1XzmrA=
----
-
 # Marvis for VS Code
 
 把 VS Code 接入 Marvis 的本地扩展。插件在编辑器进程内启动一个 **MCP（Model Context Protocol）服务**，只监听 `127.0.0.1`，用 Bearer 令牌鉴权；Marvis 侧以 `streamable_http` 方式接入后，就能读取你的编辑器状态、搜索与读写工作区文件、获取诊断、触发白名单命令。
@@ -120,3 +109,4 @@ code --extensionDevelopmentPath="%CD%"
 
 MIT
 *（内容由AI生成，仅供参考）*
+
